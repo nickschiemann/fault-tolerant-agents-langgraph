@@ -119,7 +119,7 @@ Anthropic: `--llm anthropic` uses `pipeline/llm.py` with `ANTHROPIC_API_KEY` set
 
 ## Sample output
 
-Source labels: **scripted** means the deterministic fake model. **live** means `qwen3:8b` through Ollama on this machine. Files are in `samples/`.
+Source labels: **scripted** means the deterministic fake model. **live** means `qwen3:8b` through Ollama on this machine. Files are in `samples/`. The live runs are single illustrative runs, not an evaluation.
 
 ### Scripted: demo timeline (`samples/demo_scripted_output.txt`, excerpts)
 
