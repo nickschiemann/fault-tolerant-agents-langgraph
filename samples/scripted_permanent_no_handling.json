@@ -1,0 +1,76 @@
+{
+  "scenario": "permanent",
+  "status": "failed",
+  "plan": [
+    {
+      "task_id": "t1",
+      "title": "Key facts",
+      "instructions": "List the facts that matter for the task."
+    },
+    {
+      "task_id": "t2",
+      "title": "Trade-offs",
+      "instructions": "Compare the options on cost, risk and effort."
+    },
+    {
+      "task_id": "t3",
+      "title": "Recommendation",
+      "instructions": "Recommend one option and the next step."
+    }
+  ],
+  "results": {},
+  "verdict": {},
+  "final_answer": "",
+  "missing": [
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "llm": "scripted",
+  "handling": false,
+  "error": "injected permanent failure in t2 (attempt 1)",
+  "timeout_s": 1.0,
+  "elapsed_s": 0.32,
+  "finished_but_lost": [
+    "t1",
+    "t3"
+  ],
+  "calls": [
+    {
+      "role": "planner",
+      "task_id": null,
+      "attempt": 1,
+      "started": 1798025534.914386,
+      "ended": 1798025534.914738,
+      "ok": true,
+      "error": null
+    },
+    {
+      "role": "worker",
+      "task_id": "t1",
+      "attempt": 1,
+      "started": 1798025534.915342,
+      "ended": 1798025535.225387,
+      "ok": true,
+      "error": null
+    },
+    {
+      "role": "worker",
+      "task_id": "t2",
+      "attempt": 1,
+      "started": 1798025534.915502,
+      "ended": 1798025534.915505,
+      "ok": false,
+      "error": "injected permanent failure in t2 (attempt 1)"
+    },
+    {
+      "role": "worker",
+      "task_id": "t3",
+      "attempt": 1,
+      "started": 1798025534.915663,
+      "ended": 1798025535.217251,
+      "ok": true,
+      "error": null
+    }
+  ]
+}

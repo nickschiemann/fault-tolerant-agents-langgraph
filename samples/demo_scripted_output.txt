@@ -1,0 +1,71 @@
+Task: Compare SQLite, PostgreSQL and DuckDB for a small analytics product.
+Model: scripted. Faults are injected into t2. Bars show each worker attempt on a shared clock.
+
+=== scenario: none
+  status=complete  missing=none  elapsed=0.32s
+  worker            timeline                                                  outcome
+  t1 try 1          |███████████████████████████████████████████████████████ | ok
+  t2 try 1          |███████████████████████████████████████████████████████ | ok
+  t3 try 1          |████████████████████████████████████████████████████████| ok
+  final answer: [draft] Based on 3 completed subtask(s): Key facts; Trade-offs; Recommendation.
+
+=== scenario: transient
+  status=complete  missing=none  elapsed=0.839s
+  worker            timeline                                                  outcome
+  t1 try 1          |████████████████████                                    | ok
+  t2 try 1          |█                                                       | FAILED: injected transient failure in t2 (attempt 1): simulated 503 from model server
+  t2 try 2          |                                   █████████████████████| ok
+  t3 try 1          |████████████████████                                    | ok
+  final answer: [draft] Based on 3 completed subtask(s): Key facts; Trade-offs; Recommendation.
+
+=== scenario: permanent
+  status=degraded  missing=['t2']  elapsed=0.732s
+  worker            timeline                                                  outcome
+  t1 try 1          |████████████████████████                                | ok
+  t2 try 1          |█                                                       | FAILED: injected permanent failure in t2 (attempt 1)
+  t2 try 2          |                                       █                | FAILED: injected permanent failure in t2 (attempt 2)
+  t2 try 3          |                                                       █| FAILED: injected permanent failure in t2 (attempt 3)
+  t3 try 1          |████████████████████████                                | ok
+  final answer: [draft] Based on 2 completed subtask(s): Key facts; Recommendation.
+  disclosed: Gap disclosure: this answer does NOT cover the following subtask(s), which failed after retries:
+
+=== scenario: timeout
+  status=degraded  missing=['t2']  elapsed=3.452s
+  worker            timeline                                                  outcome
+  t1 try 1          |█████                                                   | ok
+  t2 try 1          |████████████████                                        | FAILED: timeout after 1.0s
+  t2 try 2          |                   █████████████████                    | FAILED: timeout after 1.0s
+  t2 try 3          |                                       █████████████████| FAILED: timeout after 1.0s
+  t3 try 1          |█████                                                   | ok
+  final answer: [draft] Based on 2 completed subtask(s): Key facts; Recommendation.
+  disclosed: Gap disclosure: this answer does NOT cover the following subtask(s), which failed after retries:
+
+=== scenario: malformed
+  status=degraded  missing=['t2']  elapsed=1.36s
+  worker            timeline                                                  outcome
+  t1 try 1          |████████████                                            | ok
+  t2 try 1          |████████████                                            | FAILED: invalid output: no JSON object in output
+  t2 try 2          |                     █████████████                      | FAILED: invalid output: no JSON object in output
+  t2 try 3          |                                           █████████████| FAILED: invalid output: no JSON object in output
+  t3 try 1          |████████████                                            | ok
+  final answer: [draft] Based on 2 completed subtask(s): Key facts; Recommendation.
+  disclosed: Gap disclosure: this answer does NOT cover the following subtask(s), which failed after retries:
+
+=== CONTRAST scenario: permanent, handling OFF (--no-handling)
+  status=failed  missing=['t1', 't2', 't3']  elapsed=0.318s
+  worker            timeline                                                  outcome
+  t1 try 1          |███████████████████████████████████████████████████████ | ok
+  t2 try 1          |█                                                       | FAILED: injected permanent failure in t2 (attempt 1)
+  t3 try 1          |████████████████████████████████████████████████████████| ok
+  run error: injected permanent failure in t2 (attempt 1)
+  finished but lost with the crashed superstep: t1, t3
+  final answer: (none)
+
+=== revision loop: judge scores one finding 4/10 (scripted)
+  status=complete  missing=none  elapsed=0.631s
+  worker            timeline                                                  outcome
+  t1 try 1          |███████████████████████████                             | ok
+  t1 try 1 (revise) |                            ████████████████████████████| ok
+  t2 try 1          |███████████████████████████                             | ok
+  t3 try 1          |███████████████████████████                             | ok
+  final answer: [revised] Based on 3 completed subtask(s): Key facts; Trade-offs; Recommendation.

@@ -1,0 +1,151 @@
+{
+  "scenario": "permanent",
+  "status": "degraded",
+  "plan": [
+    {
+      "task_id": "t1",
+      "title": "Key facts",
+      "instructions": "List the facts that matter for the task."
+    },
+    {
+      "task_id": "t2",
+      "title": "Trade-offs",
+      "instructions": "Compare the options on cost, risk and effort."
+    },
+    {
+      "task_id": "t3",
+      "title": "Recommendation",
+      "instructions": "Recommend one option and the next step."
+    }
+  ],
+  "results": {
+    "t1": {
+      "ok": true,
+      "attempts": 1,
+      "error": null,
+      "started": 1798025533.341665,
+      "ended": 1798025533.65188,
+      "finding": "Scripted finding for 'Key facts': the key facts were listed and checked.",
+      "revisions": 0,
+      "title": "Key facts"
+    },
+    "t2": {
+      "ok": false,
+      "attempts": 3,
+      "error": "injected permanent failure in t2 (attempt 3)",
+      "started": 1798025533.3418539,
+      "ended": 1798025534.073466,
+      "finding": null,
+      "revisions": 0,
+      "title": "Trade-offs"
+    },
+    "t3": {
+      "ok": true,
+      "attempts": 1,
+      "error": null,
+      "started": 1798025533.342012,
+      "ended": 1798025533.6483479,
+      "finding": "Scripted finding for 'Recommendation': the key facts were listed and checked.",
+      "revisions": 0,
+      "title": "Recommendation"
+    }
+  },
+  "verdict": {
+    "status": "scored",
+    "error": null,
+    "overall_score": 7,
+    "subtask_scores": {
+      "t1": 8,
+      "t3": 8
+    },
+    "feedback": {
+      "t1": "Specific and on-task.",
+      "t3": "Specific and on-task."
+    },
+    "revised": []
+  },
+  "final_answer": "[draft] Based on 2 completed subtask(s): Key facts; Recommendation.\n\nGap disclosure: this answer does NOT cover the following subtask(s), which failed after retries:\n- t2 (Trade-offs): injected permanent failure in t2 (attempt 3)",
+  "missing": [
+    "t2"
+  ],
+  "llm": "scripted",
+  "handling": true,
+  "error": null,
+  "timeout_s": 1.0,
+  "elapsed_s": 0.744,
+  "finished_but_lost": [],
+  "calls": [
+    {
+      "role": "planner",
+      "task_id": null,
+      "attempt": 1,
+      "started": 1798025533.340545,
+      "ended": 1798025533.341024,
+      "ok": true,
+      "error": null
+    },
+    {
+      "role": "worker",
+      "task_id": "t1",
+      "attempt": 1,
+      "started": 1798025533.3416698,
+      "ended": 1798025533.6518772,
+      "ok": true,
+      "error": null
+    },
+    {
+      "role": "worker",
+      "task_id": "t2",
+      "attempt": 1,
+      "started": 1798025533.34186,
+      "ended": 1798025533.342087,
+      "ok": false,
+      "error": "injected permanent failure in t2 (attempt 1)"
+    },
+    {
+      "role": "worker",
+      "task_id": "t3",
+      "attempt": 1,
+      "started": 1798025533.342015,
+      "ended": 1798025533.648343,
+      "ok": true,
+      "error": null
+    },
+    {
+      "role": "worker",
+      "task_id": "t2",
+      "attempt": 2,
+      "started": 1798025533.862572,
+      "ended": 1798025533.862703,
+      "ok": false,
+      "error": "injected permanent failure in t2 (attempt 2)"
+    },
+    {
+      "role": "worker",
+      "task_id": "t2",
+      "attempt": 3,
+      "started": 1798025534.073327,
+      "ended": 1798025534.073459,
+      "ok": false,
+      "error": "injected permanent failure in t2 (attempt 3)"
+    },
+    {
+      "role": "synthesizer",
+      "task_id": null,
+      "attempt": 1,
+      "started": 1798025534.07423,
+      "ended": 1798025534.074474,
+      "ok": true,
+      "error": null
+    },
+    {
+      "role": "judge",
+      "task_id": null,
+      "attempt": 1,
+      "started": 1798025534.074778,
+      "ended": 1798025534.075059,
+      "ok": true,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "Fault-tolerant multi-agent pipeline in LangGraph"
+authors:
+  - family-names: Schiemann
+    given-names: Nick
+license: MIT
+repository-code: "https://github.com/nickschiemann/fault-tolerant-agents-langgraph"
+date-released: "2026-12-23"
